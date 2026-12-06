@@ -5,6 +5,13 @@ description = "Local paper-to-podcast pipeline: research papers in, spoken MP3s 
 readme = "README.md"
 license = { text = "BUSL-1.1" }
 requires-python = ">=3.10"
+keywords = ["paper-reader", "text-to-speech", "tts", "pdf", "arxiv", "llm", "kokoro", "podcast", "local-first", "byok"]
+classifiers = [
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 # Not a distributable package — this is configuration only (ruff + pytest).
 # Runtime deps live in requirements.txt so the Docker image stays the single source of truth.
 

@@ -53,7 +53,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pip-audit
-      - run: pip-audit -r requirements.txt -r requirements-dev.txt -r requirements-audit.txt
+      # diskcache (llama-cpp-python's dependency) has CVE-2025-69872 (unsafe pickle
+      # deserialization) affecting every release — no fix exists yet. The app never
+      # deserializes untrusted cache data; drop these flags when diskcache is patched.
+      - run: pip-audit --ignore-vuln PYSEC-2026-2447 --ignore-vuln GHSA-w8v5-vhqr-4h9v -r requirements.txt -r requirements-dev.txt -r requirements-audit.txt
 
   js-check:
     runs-on: ubuntu-latest
