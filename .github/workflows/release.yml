@@ -18,6 +18,9 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # GHCR image names must be lowercase; the repo name isn't.
+      - name: Lowercase image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       # The CPU image is the portable artifact (works anywhere). GPU users build
       # locally with the CUDA base + their arch flag — see README "GPU image".
       - uses: docker/build-push-action@v6
@@ -29,5 +32,5 @@ jobs:
             CMAKE_ARGS=
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.ref_name }}
